@@ -56,7 +56,7 @@ Feature: D.102.0100 - The system shall support the ability to send emails when a
 
   Scenario: D.102.0200 - Modify Alerts
     Given I click on the link labeled "My Alerts"
-    When I click on the button labeled "Edit" for alert "1"
+    When I click on the button labeled "Edit" in the row labeled "Alert #1"
     Then I should see "Edit Alert #1"
     And I select "is saved with Complete status only" on the dropdown field for alert form status
     And I clear field and enter "test_user3@example.com" into the input field labeled "Or manually enter emails"
@@ -105,10 +105,10 @@ Feature: D.102.0100 - The system shall support the ability to send emails when a
     And I click on the link labeled "D.102.100"
     And I click on the link labeled "Alerts & Notifications"
     Then I should NOT see "Alert #2:Email Alert"
-    When I click on the button labeled "Options" for alert "1"
+    When I click on the button labeled "Options" in the row labeled "Alert #1"
     And I click on the link labeled "Copy alert"
     Then I should see "Alert #2:Email Alert"
-    When I click on the button labeled "Edit" for alert "2"
+    When I click on the button labeled "Edit" in the row labeled "Alert #2"
     Then I should see "Edit Alert #2"
     And I should see a radio labeled "When a record is saved on a specific form/survey" in the row labeled "How will this alert be triggered" that is checked
     And I should see "Data Types (Event 1 (Arm 1: Arm 1))"
@@ -125,7 +125,7 @@ Feature: D.102.0100 - The system shall support the ability to send emails when a
 
 
   Scenario: D.102.0500 - Deactivate alert
-    When I click on the button labeled "Options" for alert "2"
+    When I click on the button labeled "Options" in the row labeled "Alert #2"
     And I click on the link labeled "Deactivate alert"
     Then I should see "Are you sure you want to deactivate this Alert? It can be re-enabled later, if needed."
     When I click on the button labeled "Deactivate"
@@ -136,7 +136,7 @@ Feature: D.102.0100 - The system shall support the ability to send emails when a
     And I should see "DEACTIVATED: Alert was deactivated"
 
   Scenario: D.102.0500 - Re-enable alert
-    When I click on the button labeled "Options" for alert "2"
+    When I click on the button labeled "Options" in the row labeled "Alert #2"
     And I click on the link labeled "Re-enable alert"
     Then I should see "The alert was re-enabled."
     And I should see "No matching records found"
@@ -147,14 +147,14 @@ Feature: D.102.0100 - The system shall support the ability to send emails when a
 
   Scenario: D.102.0500 - Move alert
     # Edit Subject and Message for alert 2
-    Given I click on the button labeled "Edit" for alert "2"
+    Given I click on the button labeled "Edit" in the row labeled "Alert #2"
     Then I should see "Edit Alert #2"
     Then I enter "Testing Move Alerts and Notifications" into the alert message
     And I clear field and enter "Move Alerts and Notifications" into the input field labeled "Subject"
     When I click on the button labeled "Save"
     Then I should see "The alert was updated."
     # Move alert 1
-    Given I click on the button labeled "Options" for alert "1"
+    Given I click on the button labeled "Options" in the row labeled "Alert #1"
     When I click on the link labeled "Move alert"
     And I select "Alert #2: Email Alert (A-2)" on the dropdown field labeled "Move the alert above so that it will be located immediately *AFTER* the following alert:"
     And I click on the button labeled "Move alert"
@@ -163,14 +163,14 @@ Feature: D.102.0100 - The system shall support the ability to send emails when a
     And I click on the button labeled "Close"
     And I wait for 1 second
     # VERIFY
-    When I click on the button labeled "Edit" for alert "1"
+    When I click on the button labeled "Edit" in the row labeled "Alert #1"
     And I wait for 1 second
     Then I should see "Edit Alert #1"
     And I should see "Move Alerts and Notifications"
     And I click on the button labeled "Cancel"
     And I wait for 1 second
 
-    When I click on the button labeled "Edit" for alert "2"
+    When I click on the button labeled "Edit" in the row labeled "Alert #2"
     Then I should see "Edit Alert #2"
     And I should see "Editing Alerts and Notifications"
     And I wait for 1 second
@@ -178,7 +178,7 @@ Feature: D.102.0100 - The system shall support the ability to send emails when a
     And I wait for 1 second
 
   Scenario: D.102.0500 - Permanently delete alert
-    Given I click on the button labeled "Options" for alert "1"
+    Given I click on the button labeled "Options" in the row labeled "Alert #1"
     And I click on the link labeled "Deactivate alert"
     Then I should see "Are you sure you want to deactivate this Alert? It can be re-enabled later, if needed."
     When I click on the button labeled "Deactivate"
@@ -188,7 +188,7 @@ Feature: D.102.0100 - The system shall support the ability to send emails when a
     Then I should see "Alert #1:Email Alert"
     And I should see "DEACTIVATED: Alert was deactivated"
     And I should see "Move Alerts and Notifications"
-    When I click on the button labeled "Options" for alert "1"
+    When I click on the button labeled "Options" in the row labeled "Alert #1"
     And I click on the link labeled "Permanently delete"
     Then I should see "Are you sure you want to delete this Alert?"
     And I should see "This will permanently delete the Alert."
