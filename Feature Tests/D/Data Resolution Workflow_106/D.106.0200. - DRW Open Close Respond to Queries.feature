@@ -32,7 +32,7 @@ Feature: D.106.0200 - The system shall support the ability to open, close, reope
             And I enter "Test_User2" into the input field labeled "Add with custom rights"
             And I click on the button labeled "Add with custom rights"
             Then I should see "Adding new user"
-            And I select the User Right named Data Resolution Workflow and choose Open, close, and respond to queries
+            And I select the User Right named "Data Resolution Workflow" and choose "Open, close, and respond to queries"
             And I click on the button labeled "Add user"
             Then I should see a table header and rows containing the following values in a table:
             | Role name | Username                |
@@ -41,7 +41,7 @@ Feature: D.106.0200 - The system shall support the ability to open, close, reope
 
             And I click on the link labeled "test_user1"
             And I click on the button labeled "Edit user privileges"
-            And I select the User Right named Data Resolution Workflow and choose Open, close, and respond to queries
+            And I select the User Right named "Data Resolution Workflow" and choose "Open, close, and respond to queries"
             And I click on the button labeled "Save Changes"
             Then I should see 'User "test_user1" was successfully edited'
 
