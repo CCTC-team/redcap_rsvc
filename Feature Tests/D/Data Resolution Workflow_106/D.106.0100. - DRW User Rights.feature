@@ -156,12 +156,12 @@ Feature: D.106.0100 - The system shall allow Data Resolution Workflow privileges
     When I click on the link labeled "User Rights"
     And I click on the link labeled "test_user3"
     And I click on the button labeled "Edit user privileges"
-    And I select the User Right named "Data Resolution Workflow" and choose "No Access"
+    And I click on the radio labeled "No Access" in the row labeled "Data Resolution Workflow"
     And I click on the button labeled "Save Changes"
     Then I should see 'User "test_user3" was successfully edited'
     And I click on the link labeled "test_user4"
     And I click on the button labeled "Edit user privileges"
-    And I select the User Right named "Data Resolution Workflow" and choose "View only"
+    And I click on the radio labeled "View only" in the row labeled "Data Resolution Workflow"
     And I click on the button labeled "Save Changes"
     Then I should see 'User "test_user4" was successfully edited'
     And I logout

@@ -27,7 +27,7 @@ Feature: D.106.0600 Data Resolution Workflow
       Given I click on the link labeled "User Rights"
       And I click on the link labeled "test_user1"
       And I click on the button labeled "Edit user privileges"
-      And I select the User Right named "Data Resolution Workflow" and choose "Open, close, and respond to queries"
+      And I click on the radio labeled "Open, close, and respond to queries" in the row labeled "Data Resolution Workflow"
       And I click on the button labeled "Save Changes"
       Then I should see 'User "test_user1" was successfully edited'
 
